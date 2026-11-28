@@ -4,6 +4,8 @@ import sys
 import flet as ft
 import requests
 
+# TODO Atualizar versão do Flet no github pages
+
 
 async def buscar_json_api(url: str) -> dict:
     # No navegador
@@ -75,7 +77,7 @@ def main(page: ft.Page):
             instrucao_inicial.visible = False
 
             escreva.value = ""
-            escreva.focus()
+            
 
             exibir_letras_digitadas.value = f"Letras digitadas: {', '.join(letras_digitadas)}"
             oculta = "".join(["_" for _ in nova_palavra])
@@ -86,8 +88,9 @@ def main(page: ft.Page):
             gerar_palavra_button.content = "🔄 Gerar palavra"
             gerar_palavra_button.disabled = False
             page.update()
+            await escreva.focus()
 
-    def tentativa(e):
+    async def tentativa(e):
         clean_textfild_alerts()
 
         letra = str(escreva.value).lower()
@@ -111,8 +114,8 @@ def main(page: ft.Page):
                 escreva.helper_style = ft.TextStyle(color=ft.Colors.RED, weight=ft.FontWeight.BOLD)
 
         escreva.value = ""
-        escreva.focus()
         page.update()
+        await escreva.focus()
 
     
 
@@ -121,7 +124,6 @@ def main(page: ft.Page):
 
     escreva = ft.TextField(label="Digite uma letra", max_length=1, on_submit=tentativa, width=300)
     gerar_palavra_button = ft.Button(content="🔄 Gerar palavra", on_click=atualizar_palavra)
-    divisor_instrucao = ft.Container(height=20)
 
     page.add(
         ft.SafeArea(
@@ -130,8 +132,9 @@ def main(page: ft.Page):
                     [   
                         ft.Container(height=20),
                         instrucao_inicial,
-                        divisor_instrucao,
+                        ft.Container(height=20),
                         gerar_palavra_button,
+                        ft.Container(height=40),
                         escreva,
                         exibir_letras_digitadas,
                         palavra_descobrir,
