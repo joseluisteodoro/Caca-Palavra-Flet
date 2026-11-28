@@ -159,3 +159,23 @@ cython_debug/
 
 # Flet
 storage/
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Cache e compilados Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Builds gerados pelo Flet / Flutter
+build/
+dist/
+
+# Arquivos locais / editores
+.env
+.vscode/
+.idea/
+.DS_Store
