@@ -79,7 +79,7 @@ def main(page: ft.Page):
         except Exception as err:
             escreva.error_text = f"Erro ao buscar palavra: {err}"
         finally:
-            buscar_palavra_aleatoria.text = "🔄 Gerar palavra"
+            buscar_palavra_aleatoria.content = "🔄 Gerar palavra"
             buscar_palavra_aleatoria.disabled = False
             page.update()
 
@@ -111,7 +111,7 @@ def main(page: ft.Page):
         page.update()
 
     escreva = ft.TextField(label="Digite uma letra", max_length=1, on_submit=tentativa, width=300)
-    buscar_palavra_aleatoria = ft.ElevatedButton("🔄 Gerar palavra", on_click=atualizar_palavra)
+    buscar_palavra_aleatoria = ft.Button(content="🔄 Gerar palavra", on_click=atualizar_palavra)
 
     page.add(
         ft.SafeArea(
@@ -126,11 +126,11 @@ def main(page: ft.Page):
                     alignment=ft.MainAxisAlignment.CENTER,
                     horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                 ),
-                alignment=ft.alignment.center,
+                alignment=ft.Alignment.CENTER,
                 expand=True,
             )
         )
     )
 
 
-ft.app(target=main)
+ft.run(main)
