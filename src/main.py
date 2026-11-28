@@ -37,10 +37,13 @@ async def palavra_aleatoria() -> str:
 
 
 def main(page: ft.Page):
+    palavras_geradas = 0 
     page.title = "Caça Palavras"
     page.theme_mode = ft.ThemeMode.DARK
     page.dark_theme = ft.Theme(color_scheme_seed=ft.Colors.PURPLE)
 
+
+        
     if not page.web:
         page.window.width = 400
         page.window.height = 600
@@ -59,8 +62,8 @@ def main(page: ft.Page):
 
     async def atualizar_palavra(e):
         nonlocal palavra_resultado, letras_reveladas
-        buscar_palavra_aleatoria.text = "⏳ Buscando..."
-        buscar_palavra_aleatoria.disabled = True
+        gerar_palavra_button.content = "⏳ Buscando..."
+        gerar_palavra_button.disabled = True
         clean_textfild_alerts()
         page.update()
 
@@ -69,6 +72,7 @@ def main(page: ft.Page):
             palavra_resultado = nova_palavra
             letras_digitadas.clear()
             letras_reveladas = ["_" for _ in nova_palavra]
+            instrucao_inicial.visible = False
 
             escreva.value = ""
             escreva.focus()
@@ -79,8 +83,8 @@ def main(page: ft.Page):
         except Exception as err:
             escreva.error_text = f"Erro ao buscar palavra: {err}"
         finally:
-            buscar_palavra_aleatoria.content = "🔄 Gerar palavra"
-            buscar_palavra_aleatoria.disabled = False
+            gerar_palavra_button.content = "🔄 Gerar palavra"
+            gerar_palavra_button.disabled = False
             page.update()
 
     def tentativa(e):
@@ -110,15 +114,24 @@ def main(page: ft.Page):
         escreva.focus()
         page.update()
 
+    
+
+    instrucao_inicial = ft.Text(value="Bem vindo(a)! Clique no botão Gerar palavra para começar!")
+
+
     escreva = ft.TextField(label="Digite uma letra", max_length=1, on_submit=tentativa, width=300)
-    buscar_palavra_aleatoria = ft.Button(content="🔄 Gerar palavra", on_click=atualizar_palavra)
+    gerar_palavra_button = ft.Button(content="🔄 Gerar palavra", on_click=atualizar_palavra)
+    divisor_instrucao = ft.Container(height=20)
 
     page.add(
         ft.SafeArea(
             ft.Container(
                 ft.Column(
-                    [
-                        buscar_palavra_aleatoria,
+                    [   
+                        ft.Container(height=20),
+                        instrucao_inicial,
+                        divisor_instrucao,
+                        gerar_palavra_button,
                         escreva,
                         exibir_letras_digitadas,
                         palavra_descobrir,
