@@ -26,9 +26,8 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install --no-cache-dir --upgrade .
-          flet flutter install
           REPO_NAME="${GITHUB_REPOSITORY#*/}"
-          flet build web --base-url "/${REPO_NAME}/" --route-url-strategy hash
+          yes | flet build web --base-url "/${REPO_NAME}/" --route-url-strategy hash
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
